@@ -12,10 +12,23 @@ class Queue
     size_t size_ = 0;
 public:
     Queue() : data{} {}
-    Queue(TContainer data1) : data{data1} {}
-    Queue(int n, T el) : data{n, el} {}
-    Queue(int n) : data{n} {}
-	void push(const T& el) 
+    Queue(TContainer data1)
+    :
+    data{data1},
+    size_{data1.size()}
+    {}
+    Queue(int n, T el)
+    : 
+    data{n, el} ,
+    size_{n}
+    {}
+    Queue(int n) 
+    : 
+    data{n},
+    size_{n},
+
+    {}
+	void push(const T& el)
     {
         if(tail_ + 1 != head_) data[tail_] = el;
         else
